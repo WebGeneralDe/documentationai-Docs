@@ -1,0 +1,142 @@
+---
+title: Quickstart Guide
+description: Get started with WP Templater by setting up your account and importing your first template in under 5 minutes.
+---
+
+## Prerequisites
+
+<Callout kind="info" title="Before You Begin">
+Ensure you have:
+- A self-hosted WordPress site (version `>=6.0`)
+- Kadence Blocks plugin or Kadence theme activated
+- Admin access to your WordPress dashboard
+</Callout>
+
+## Create Your WP Templater Account
+
+Sign up for a free account at [wptemplater.com](https://wptemplater.com) to access the template library.
+
+1. Visit the [sign-up page](https://wptemplater.com/signup).
+2. Enter your email and create a password.
+3. Verify your email to activate your account.
+
+<Callout kind="tip">
+Save your account credentials securely. You'll need them to authenticate imports.
+</Callout>
+
+## Set Up Your WordPress Site
+
+<Steps>
+  <Step title="Install Kadence Starter Templates" icon="download">
+    In your WordPress admin dashboard:
+    
+    1. Go to **Plugins > Add New**.
+    2. Search for "Kadence Starter Templates".
+    3. Install and activate the plugin.
+    
+    This enables direct template imports from WP Templater.
+  </Step>
+  
+  <Step title="Connect Your Account" icon="settings">
+    Navigate to **Appearance > Starter Templates** (or **Kadence > Starter Templates**).
+    
+    Enter your WP Templater credentials or `API_KEY` to link accounts.
+  </Step>
+</Steps>
+
+## Import Your First Template
+
+Choose between block or full-site templates based on your needs.
+
+<Tabs>
+  <Tab title="Block Template" icon="layout">
+    Perfect for individual pages or sections.
+    
+    <Steps>
+      <Step title="Browse Library">
+        In Starter Templates, select **WP Templater > Block Templates**.
+      </Step>
+      <Step title="Import">
+        Click **Import** on a template like "Hero Section".
+        
+        ```json
+        {
+          "title": "Imported Hero Block",
+          "content": "Gutenberg block data here...",
+          "status": "publish"
+        }
+        ```
+      </Step>
+    </Steps>
+  </Tab>
+  
+  <Tab title="Website Template" icon="globe">
+    Builds an entire site starter.
+    
+    <Steps>
+      <Step title="Select Template">
+        Choose from **WP Templater > Website Templates**.
+      </Step>
+      <Step title="One-Click Import">
+        Select a demo site and import. Review pages post-import.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+<CodeGroup tabs="PHP Import,JSON Export">
+  ```php
+  // Custom import via functions.php
+  function import_wpt_template($template_id) {
+    $response = wp_remote_get("https://api.wptemplater.com/templates/{$template_id}");
+    $template = json_decode(wp_remote_retrieve_body($response), true);
+    // Parse and insert blocks
+    return $template;
+  }
+  ```
+  ```json
+  // Sample template response
+  {
+    "id": "hero-001",
+    "blocks": [
+      {"name": "kadence/rowlayout", "attributes": {...}}
+    ]
+  }
+  ```
+</CodeGroup>
+
+## Initial Customization
+
+After import:
+
+1. Edit the page/post in Gutenberg editor.
+2. Customize colors, text, and images using Kadence Blocks.
+3. Save and preview.
+
+<Callout kind="success">
+Your first template is live! Changes sync in real-time.
+</Callout>
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Explore Block Templates" icon="layout" href="/block-templates">
+    Discover 100+ reusable blocks for headers, footers, and sections.
+  </Card>
+  
+  <Card title="Website Templates" icon="globe" href="/site-templates">
+    Full-site kits to launch professional sites quickly.
+  </Card>
+  
+  <Card title="Customization Guide" icon="paint-brush" href="/customization">
+    Advanced styling with Kadence controls.
+  </Card>
+  
+  <Card title="Troubleshooting" icon="help-circle" href="/troubleshooting">
+    Common issues and solutions.
+  </Card>
+</Columns>
+
+<Expandable title="Need Help?" default-open="false">
+  Visit our [help center](/help-center) or contact support at support@wptemplater.com.
+</Expandable>

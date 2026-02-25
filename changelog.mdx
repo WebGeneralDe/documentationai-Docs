@@ -1,0 +1,151 @@
+---
+title: Changelog
+description: Track the latest updates, new features, and improvements in WP Templater releases.
+---
+
+## Overview
+
+WP Templater delivers regular updates with new Kadence design templates, performance enhancements, and bug fixes to help you build stunning WordPress sites faster. Review release notes below to understand changes and prepare for updates.
+
+<Callout kind="info">
+Check the [WP Templater website](https://wptemplater.com) for download links and full release announcements.
+</Callout>
+
+## Recent Releases
+
+<Update label="2024-10-15" description="v2.1.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added 15 new block templates for e-commerce product pages
+- Introduced responsive preview mode for site templates
+- Enhanced Kadence block integration with dynamic content support
+
+## Improvements
+
+- Optimized template loading speed by `>30%`
+- Better compatibility with WordPress 6.5+
+
+## Bug Fixes
+
+- Fixed template import errors on multisite installs
+- Resolved styling conflicts with popular page builders
+
+</Update>
+
+<Update label="2024-09-20" description="v2.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Full site templates now support FSE (Full Site Editing)
+- Custom color picker for Kadence theme matching
+- One-click template starter kits
+
+## Breaking Changes
+
+- Updated template schema; re-import existing templates if needed
+- Removed legacy shortcode support
+
+## Bug Fixes
+
+- Patched security vulnerability in template importer (CVE-2024-XXXX)
+- Fixed preview rendering on mobile devices
+
+</Update>
+
+<Update label="2024-08-10" description="v1.9.0" tags={["bugfix", "improvement"]}>
+
+## Improvements
+
+- Streamlined template library with search and filters
+- Added export functionality for custom modifications
+
+## Bug Fixes
+
+- Corrected alignment issues in block templates
+- Fixed PHP 8.2 compatibility warnings
+
+</Update>
+
+## Updating WP Templater
+
+Follow these steps to install updates safely.
+
+<Steps>
+  <Step title="Backup Your Site" icon="database">
+
+  Create a full backup using tools like UpdraftPlus or your hosting provider's snapshot feature.
+
+  </Step>
+  <Step title="Download Update" icon="download">
+
+  Get the latest ZIP from your [account dashboard](https://wptemplater.com/account).
+
+  </Step>
+  <Step title="Install via Dashboard" icon="settings">
+````bash
+# Or use WP-CLI for automation
+wp plugin install wptemplater.zip --activate
+````
+
+  Deactivate the old version first, then upload and activate the new one.
+
+  </Step>
+  <Step title="Clear Caches" icon="refresh-cw">
+
+  Purge caches from plugins like WP Rocket or Cloudflare.
+
+  </Step>
+</Steps>
+
+<CodeGroup tabs="Dashboard,WP-CLI">
+````bash
+# Dashboard method: Plugins > Add New > Upload Plugin
+````
+````bash
+wp plugin update wptemplater --version=latest
+wp cache flush
+````
+</CodeGroup>
+
+## Breaking Changes Summary
+
+Review changes across versions:
+
+| Version | Change | Impact |
+|---------|--------|--------|
+| v2.0.0 | Template schema update | Re-import templates |
+| v2.0.0 | Shortcode removal | Use blocks instead |
+
+<Callout kind="alert">
+Always test updates on a staging site first.
+</Callout>
+
+## Upcoming Roadmap
+
+Stay tuned for these enhancements.
+
+<Columns cols={3}>
+  <Card title="AI Template Generator" icon="zap" href="#">
+    Generate custom Kadence templates with AI prompts.
+  </Card>
+  <Card title="Pro Block Library" icon="star" href="#">
+    100+ premium blocks with advanced animations.
+  </Card>
+  <Card title="Team Collaboration" icon="users" href="#">
+    Share and co-edit templates in real-time.
+  </Card>
+</Columns>
+
+<Expandable title="How to Enable Beta Features" default-open="false">
+
+Access upcoming features via the WP admin:
+
+````php
+// Add to wp-config.php
+define('WP_TEMPLATER_BETA', true);
+````
+
+Restart and check Settings > WP Templater.
+
+</Expandable>

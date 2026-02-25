@@ -1,0 +1,104 @@
+---
+title: Introduction to WP Templater
+description: Discover WP Templater, a platform for customizable Kadence design templates to build responsive WordPress websites quickly.
+---
+
+<Callout kind="info" title="Starter Kit Template">
+  This documentation was generated as a starter kit template based on your brand. Please review and customize the content to accurately reflect your product's features, APIs, and capabilities.
+</Callout>
+
+## Overview
+
+WP Templater provides ready-to-use Kadence design templates for WordPress. You get access to block templates and full website templates that are fully customizable and responsive. Build professional sites quickly without starting from scratch. Focus on content while leveraging pre-designed, high-quality layouts optimized for performance and modern browsers.
+
+## Key Features
+
+Explore the core capabilities that make WP Templater essential for WordPress users.
+
+<Columns cols={2}>
+  <Card title="Block Templates" icon="layout" href="/block-templates">
+    Individual Gutenberg blocks and sections for flexible page building. Mix and match to create unique layouts.
+  </Card>
+  <Card title="Website Templates" icon="globe" href="/site-templates">
+    Complete starter sites with headers, footers, and pages. Import and customize in minutes.
+  </Card>
+  <Card title="Kadence Optimized" icon="cpu" href="/performance">
+    Built specifically for the Kadence theme and block editor. Ensures compatibility and speed.
+  </Card>
+  <Card title="Fully Customizable" icon="edit-3" href="/customization">
+    Edit colors, fonts, spacing, and content directly in the WordPress editor.
+  </Card>
+</Columns>
+
+<Callout kind="success">
+  All templates are mobile-responsive and SEO-friendly out of the box.
+</Callout>
+
+## Who Uses WP Templater
+
+Target users include WordPress beginners seeking fast setups, agencies building client sites efficiently, and developers needing design inspiration.
+
+- **Freelancers and Agencies**: Scale projects with reusable templates.
+- **Small Business Owners**: Launch professional sites without hiring designers.
+- **Developers**: Accelerate prototyping with Kadence-compatible blocks.
+
+## Quick Start
+
+Get up and running in under 5 minutes.
+
+<Steps>
+  <Step title="Install Kadence" icon="download">
+    Install the Kadence Theme and Kadence Blocks plugin from the WordPress repository.
+  </Step>
+  <Step title="Browse Templates" icon="search">
+    Visit [WP Templater](https://wptemplater.com) and select a block or site template.
+  </Step>
+  <Step title="Import Template" icon="upload">
+    Download the JSON file and import via `Appearance > Kadence Templates` or the block inserter.
+  </Step>
+  <Step title="Customize" icon="edit">
+    Use the WordPress editor to tweak styles and content.
+  </Step>
+</Steps>
+
+Here is a sample import code snippet:
+
+<CodeGroup tabs="Gutenberg,CLI">
+  ```json
+  {
+    "title": "Hero Block",
+    "content": "/* Paste block data here */",
+    "categories": ["hero"]
+  }
+  ```
+  ```bash
+  wp kadence import-template hero-block.json
+  ```
+</CodeGroup>
+
+## Navigation Guide
+
+<ExpandableGroup>
+  <Expandable title="Block Templates Documentation" default-open="true">
+    Learn to import, edit, and extend individual blocks. Start with [Block Templates](/block-templates).
+  </Expandable>
+  <Expandable title="Site Templates">
+    Full-site setups with global styles. See [Site Templates](/site-templates).
+  </Expandable>
+  <Expandable title="Customization Tips">
+    Advanced styling with CSS classes and Kadence controls.
+  </Expandable>
+</ExpandableGroup>
+
+<Tabs>
+  <Tab title="Next Steps" icon="arrow-right">
+    Head to the [Quickstart guide](/quickstart) for detailed setup.
+  </Tab>
+  <Tab title="Support" icon="help-circle">
+    Check the [FAQ](/faq) or community forums.
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Bookmark this page and explore the left sidebar for all documentation sections.
+</Callout>

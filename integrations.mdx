@@ -1,0 +1,150 @@
+---
+title: Integrations Guide
+description: Connect WP Templater with WordPress ecosystems, including themes and plugins for seamless workflow.
+---
+
+## Overview
+
+WP Templater integrates smoothly with popular WordPress themes and plugins, enabling you to build responsive sites using Kadence templates. You gain access to block templates and full-site editing without compatibility issues. This guide covers key integrations, from theme support to webhook notifications for template updates.
+
+<Callout kind="tip">
+Review your WordPress setup before integrating. Ensure you have the latest versions of WP Templater, Kadence Theme, and Gutenberg blocks.
+</Callout>
+
+## Key Integrations at a Glance
+
+<Columns cols={3}>
+  <Card title="Kadence Theme" icon="zap" href="#kadence-theme">
+    Full compatibility with Kadence's block-based design system.
+  </Card>
+  <Card title="Gutenberg Editor" icon="edit-3" href="#gutenberg">
+    Native support for custom blocks and patterns.
+  </Card>
+  <Card title="Third-Party Plugins" icon="plug" href="#plugins">
+    Connect with Elementor, ACF, and more.
+  </Card>
+</Columns>
+
+## Kadence Theme Compatibility
+
+Kadence Theme works seamlessly with WP Templater. You import block and site templates directly into your Kadence-powered site.
+
+<Tabs>
+  <Tab title="Block Templates" icon="blocks">
+    Import starter blocks for headers, footers, and sections.
+
+    ```php
+    // In your functions.php
+    function import_kadence_block() {
+      $block_content = wp_remote_get('https://wptemplater.com/block-templates/sample.json');
+      register_block_pattern('kadence/header', $block_content['body']);
+    }
+    add_action('init', 'import_kadence_block');
+    ```
+  </Tab>
+  <Tab title="Site Templates" icon="globe">
+    Apply full-site kits with FSE (Full Site Editing).
+
+    <Steps>
+      <Step title="Activate FSE" icon="settings">
+        Enable Full Site Editing in Kadence > Templates.
+      </Step>
+      <Step title="Import Template">
+        Use WP Templater dashboard to pull site templates.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Gutenberg Block Editor Support
+
+WP Templater enhances the Gutenberg editor with Kadence-specific blocks. You access reusable patterns without additional configuration.
+
+```javascript
+// Gutenberg block registration example
+registerBlockType('wptemplater/kadence-hero', {
+  title: 'Kadence Hero Block',
+  category: 'wp-templater',
+  edit: () => <div>Hero preview</div>,
+});
+```
+
+<Callout kind="success">
+All Kadence blocks render at `<100ms` load time in Gutenberg.
+</Callout>
+
+## Third-Party Plugin Connections
+
+Connect WP Templater to popular plugins for extended functionality.
+
+| Plugin       | Connection Method          | Benefits                          |
+|--------------|----------------------------|-----------------------------------|
+| Elementor   | Shortcode embedding       | Hybrid block + Elementor designs |
+| ACF         | Custom field integration  | Dynamic template data            |
+| WooCommerce | Hook-based template overrides | E-commerce page templates       |
+
+Use these plugins via standard WordPress hooks.
+
+<Expandable title="Advanced ACF Integration" default-open="false">
+```php
+// Sync ACF fields with templates
+add_filter('wptemplater/template_data', function($data) {
+  $data['acf_hero_title'] = get_field('hero_title');
+  return $data;
+});
+```
+</Expandable>
+
+## Webhook Setup for Updates
+
+Set up webhooks to receive real-time template updates from WP Templater.
+
+<Steps>
+  <Step title="Generate Webhook URL" icon="link">
+    In WP Templater dashboard, create a new webhook at `https://your-webhook-url.com/webhook`.
+  </Step>
+  <Step title="Configure Endpoint">
+    Add this to your `functions.php`:
+
+    <CodeGroup tabs="PHP,cURL">
+    ````php
+    add_action('rest_api_init', function() {
+      register_rest_route('wptemplater/v1', '/webhook', [
+        'methods' => 'POST',
+        'callback' => 'handle_template_update',
+      ]);
+    });
+
+    function handle_template_update($request) {
+      $template = $request->get_json_params()['template'];
+      update_option('latest_kadence_template', $template);
+    }
+    ````
+    ````bash
+    curl -X POST https://yoursite.com/wp-json/wptemplater/v1/webhook \
+      -H "Content-Type: application/json" \
+      -d '{"template": "kadence-hero-v2.json"}'
+    ````
+    </CodeGroup>
+  </Step>
+  <Step title="Test Connection" icon="check-circle">
+    Trigger a test payload from the dashboard.
+  </Step>
+</Steps>
+
+<ParamField header="X-WP-Templater-Signature" param-type="string" required="true">
+  HMAC signature for webhook verification.
+</ParamField>
+
+## Next Steps
+
+Explore these integrations to supercharge your workflow. Start with Kadence Theme setup, then expand to plugins and webhooks.
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Get WP Templater running.
+  </Card>
+  <Card title="Troubleshooting" icon="help-circle" href="/help-center">
+    Common integration issues.
+  </Card>
+</Columns>

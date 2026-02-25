@@ -1,0 +1,150 @@
+---
+title: Core Features
+description: Learn about the main capabilities of WP Templater, including block templates and website templates for efficient site building.
+---
+
+## Overview
+
+WP Templater provides powerful tools to accelerate your WordPress site development. You get access to pre-designed block templates and full website templates built with Kadence blocks. These features enable rapid creation of responsive, professional sites with minimal custom coding.
+
+Use block templates for individual sections like headers or testimonials. Website templates offer complete starter sites ready for customization. Combine them with design tools for colors, fonts, and layouts that match your brand.
+
+<Columns cols={3}>
+  <Card title="Block Templates" icon="layout" href="#block-templates">
+    Reusable sections for headers, footers, and content blocks.
+  </Card>
+  <Card title="Website Templates" icon="globe" href="#website-templates">
+    Full-site starters with pages, navigation, and styling.
+  </Card>
+  <Card title="Customization Tools" icon="palette" href="#customization">
+    Edit colors, typography, and responsive behaviors.
+  </Card>
+</Columns>
+
+## Block Templates Usage
+
+Block templates save time by providing ready-made Gutenberg blocks. Download a template JSON file from the library and import it directly into your WordPress editor.
+
+<Steps>
+  <Step title="Browse Library" icon="search">
+    Visit the block templates section and select a design, such as a hero banner or pricing table.
+  </Step>
+  <Step title="Download Template" icon="download">
+    Click download to get the `.json` file compatible with Kadence Blocks.
+  </Step>
+  <Step title="Import to Editor" icon="upload">
+    In Gutenberg, go to the Block Inserter `{>`}`, search for "Patterns", and import your JSON file.
+  </Step>
+  <Step title="Customize" icon="edit-3">
+    Modify content, colors, and spacing using the block editor sidebar.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="JSON Import,Gutenberg Shortcode">
+  ```json
+  {
+    "title": "Hero Banner",
+    "content": "[[Kadence Row Block with heading and image]]",
+    "categories": ["hero", "banner"]
+  }
+  ```
+  ```php
+  // Register custom block pattern in functions.php
+  register_block_pattern(
+    'wptemplater/hero-banner',
+    array(
+      'title'       => __( 'Hero Banner', 'wptemplater' ),
+      'description' => __( 'Full-width hero section.', 'wptemplater' ),
+      'content'     => '<!-- wp:kadence/rowlayout {"uniqueID":"hero"} -->',
+    )
+  );
+  ```
+</CodeGroup>
+
+<Callout kind="tip">
+  Pro tip: Save your modified templates as reusable patterns to reuse across posts and pages.
+</Callout>
+
+## Website Templates Overview
+
+Website templates deliver complete site structures, including homepage, about, contact, and blog pages. Each template integrates Kadence theme compatibility for seamless styling.
+
+Benefits include:
+- Pre-built navigation and footers
+- Optimized for speed with minimal CSS
+- Mobile-first responsive design
+
+<Columns cols={2}>
+  <Card title="E-commerce Starter" icon="shopping-cart" href="/quickstart">
+    Product pages, cart, and checkout ready.
+  </Card>
+  <Card title="Portfolio Site" icon="image" href="/quickstart">
+    Gallery, services, and contact forms.
+  </Card>
+</Columns>
+
+## Design Customization Tools
+
+Tailor templates with intuitive tools. Switch between global and per-block edits.
+
+<Tabs>
+  <Tab title="Colors & Typography" icon="palette">
+    Access the Kadence Customizer to set primary colors like `#0A8787` and font families.
+    
+    ```css
+    /* Add to Additional CSS */
+    :root {
+      --global-palette1: #0A8787;
+      --global-font-family: "Inter", sans-serif;
+    }
+    ```
+  </Tab>
+  <Tab title="Spacing & Layouts" icon="rulers">
+    Adjust padding, margins, and grid columns via block settings.
+    
+    ```jsx
+    // Example block JSON snippet
+    {
+      "spacing": {
+        "padding": { "top": "60px", "bottom": "60px" },
+        "columns": 3
+      }
+    }
+    ```
+  </Tab>
+</Tabs>
+
+## Responsive Layout Options
+
+Ensure your sites look great on all devices. WP Templater templates include built-in responsive controls.
+
+Use device previews in the editor to tweak:
+- Mobile stacking (columns to rows)
+- Font scaling
+- Hide/show elements per breakpoint
+
+<Expandable title="Advanced Responsive Techniques" default-open="false">
+
+For custom breakpoints, add this to your theme's `functions.php`:
+
+```php
+add_theme_support( 'responsive-embeds' );
+add_theme_support( 'Kadence::custom-breakpoints', array(
+  'tablet' => 768,
+  'mobile' => 480
+));
+```
+
+Override defaults with CSS media queries:
+
+```css
+@media (max-width: 768px) {
+  .hero-section { flex-direction: column; }
+}
+```
+
+</Expandable>
+
+<Callout kind="success">
+  Ready to build? Start with [block templates](#block-templates) or import a full site from the library.
+</Callout>
